@@ -1,0 +1,32 @@
+{
+  "resources/css/app.css": {
+    "file": "assets/app-Cz-_-nIT.css",
+    "src": "resources/css/app.css",
+    "isEntry": true,
+    "name": "app",
+    "names": [
+      "app.css"
+    ]
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-C4bIvsFs.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true,
+    "dynamicImports": [
+      "resources/js/pages/blog-form.js"
+    ]
+  },
+  "resources/js/pages/blog-form.js": {
+    "file": "assets/blog-form-D4Bkrh4X.js",
+    "name": "blog-form",
+    "src": "resources/js/pages/blog-form.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js"
+    ],
+    "css": [
+      "assets/blog-form-Bf4bJ6eu.css"
+    ]
+  }
+}
