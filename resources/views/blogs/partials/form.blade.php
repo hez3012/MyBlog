@@ -34,7 +34,6 @@
             name="title"
             label="Title"
             maxlength="255"
-            placeholder="Eloquent relationships"
             hint="Required. Up to 255 characters."
         />
     </div>
@@ -44,7 +43,6 @@
             name="description"
             label="Description"
             maxlength="255"
-            placeholder="Paliwanag ng hasMany at belongsTo gamit ang User at Blog."
             hint="Optional. Up to 255 characters; shown on the blog card."
             :required="false"
         />
