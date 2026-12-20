@@ -1,3 +1,15 @@
+export function parsePageParam(value) {
+    const text = typeof value === 'string' ? value.trim() : '';
+
+    if (!/^[1-9]\d*$/.test(text)) {
+        return 1;
+    }
+
+    const page = Number(text);
+
+    return Number.isSafeInteger(page) ? page : 1;
+}
+
 export function buildPageItems(currentPage, totalPages) {
     const total = Math.max(0, Number(totalPages) || 0);
     const current = Math.min(Math.max(1, Number(currentPage) || 1), Math.max(1, total));

@@ -17,6 +17,6 @@
     "dependencies": {
         "@fontsource-variable/manrope": "5.3.2",
         "lucide": "1.91.0",
-        "quill": "2.0.3"
+        "quill": "2.0.2"
     }
 }

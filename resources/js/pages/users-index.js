@@ -4,7 +4,7 @@ import { hideStatus, showStatusForError } from '../core/feedback.js';
 import { pluralize } from '../core/format.js';
 import { refreshIcons } from '../core/icons.js';
 import { renderPagination } from '../core/pagination-view.js';
-import { pageUrl } from '../core/pagination.js';
+import { pageUrl, parsePageParam } from '../core/pagination.js';
 import { statusView } from '../core/status-map.js';
 import { showToast } from '../core/toast.js';
 
@@ -47,7 +47,7 @@ export function initUsersIndex() {
     const current = {
         q: (params.get('q') ?? '').trim(),
         status_id: (params.get('status_id') ?? '').trim(),
-        page: Math.max(1, Number(params.get('page')) || 1),
+        page: parsePageParam(params.get('page')),
     };
 
     let controller = null;

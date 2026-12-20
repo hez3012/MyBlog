@@ -2,7 +2,7 @@ import { ApiError, deleteJson, getJson } from '../core/api.js';
 import { openConfirm } from '../core/dialog.js';
 import { hideStatus, showStatusForError } from '../core/feedback.js';
 import { formatDate, pluralize, truncate } from '../core/format.js';
-import { pageUrl } from '../core/pagination.js';
+import { parsePageParam, pageUrl } from '../core/pagination.js';
 import { renderPagination } from '../core/pagination-view.js';
 import { statusView } from '../core/status-map.js';
 import { showToast } from '../core/toast.js';
@@ -48,7 +48,7 @@ export function initBlogsIndex() {
         author_id: (params.get('author_id') ?? '').trim(),
         category_id: (params.get('category_id') ?? '').trim(),
         tag_id: (params.get('tag_id') ?? '').trim(),
-        page: Math.max(1, Number(params.get('page')) || 1),
+        page: parsePageParam(params.get('page')),
     };
 
     let controller = null;

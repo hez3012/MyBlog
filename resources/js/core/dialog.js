@@ -11,8 +11,11 @@ function settle(value) {
         return;
     }
 
-    const { resolve } = active;
+    const { resolve, accept, cancel, onAccept, onCancel } = active;
     active = null;
+
+    accept?.removeEventListener('click', onAccept);
+    cancel?.removeEventListener('click', onCancel);
 
     const dialog = dialogRoot();
 
@@ -60,18 +63,21 @@ export function openConfirm({ title = 'Are you sure?', message = '', confirmLabe
     }
 
     return new Promise((resolve) => {
-        active = { resolve };
-
-        accept?.addEventListener('click', () => {
+        const onAccept = () => {
             if (!dialog.classList.contains('is-closing')) {
                 settle(true);
             }
-        }, { once: true });
-        cancel?.addEventListener('click', () => {
+        };
+        const onCancel = () => {
             if (!dialog.classList.contains('is-closing')) {
                 settle(false);
             }
-        }, { once: true });
+        };
+
+        active = { resolve, accept, cancel, onAccept, onCancel };
+
+        accept?.addEventListener('click', onAccept);
+        cancel?.addEventListener('click', onCancel);
 
         // Escape and backdrop close through the shared modal controller; the
         // close event then resolves the promise as a cancellation.

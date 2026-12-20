@@ -75,17 +75,34 @@ export function initTrash() {
         }
     };
 
+    let busy = false;
+
     const reloadAll = () => Promise.allSettled([loadUsers(), loadBlogs()]);
 
     const handleAction = async (refs, action, toastCode) => {
+        if (busy) {
+            return;
+        }
+
+        busy = true;
+        let failure = null;
+
         try {
             await action();
             showToast(statusView(toastCode));
         } catch (error) {
-            showStatusForError(refs.status, error);
+            failure = error;
         }
 
-        await reloadAll();
+        try {
+            await reloadAll();
+        } finally {
+            busy = false;
+        }
+
+        if (failure) {
+            showStatusForError(refs.status, failure);
+        }
     };
 
     const bindUser = (node, user) => {
