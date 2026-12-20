@@ -1,0 +1,23 @@
+@import 'tailwindcss';
+@import './tokens.css';
+@import './base.css';
+@import './layout.css';
+@import './sidebar.css';
+@import './components/buttons.css';
+@import './components/cards.css';
+@import './components/dialog.css';
+@import './components/forms.css';
+@import './components/toast.css';
+@import './components/status.css';
+@import './components/badges.css';
+@import './components/filters.css';
+@import './components/pagination.css';
+@import './components/users.css';
+@import './components/blog.css';
+@import './components/editor.css';
+@import './components/trash.css';
+@import './animations.css';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';

@@ -1,0 +1,22 @@
+{
+    "$schema": "https://www.schemastore.org/package.json",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "vite build",
+        "dev": "vite",
+        "test:js": "node --test tests/js/*.test.js"
+    },
+    "devDependencies": {
+        "@tailwindcss/vite": "4.3.5",
+        "concurrently": "^9.0.1",
+        "laravel-vite-plugin": "^2.0.0",
+        "tailwindcss": "4.3.5",
+        "vite": "^7.0.7"
+    },
+    "dependencies": {
+        "@fontsource-variable/manrope": "5.3.2",
+        "lucide": "1.91.0",
+        "quill": "2.0.3"
+    }
+}

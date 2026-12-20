@@ -1,0 +1,190 @@
+/* Centred against the window, not just the scrollbar-free layout viewport:
+   `left: 50vw` includes the scrollbar width so the panel sits exactly in the
+   middle of the screen at every window size. */
+.confirm-dialog,
+.view-dialog {
+    position: fixed;
+    inset: auto;
+    top: 50dvh;
+    left: 50vw;
+    width: min(440px, calc(100vw - 40px));
+    max-height: calc(100dvh - 32px);
+    margin: 0;
+    padding: 0;
+    overflow: auto;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 18px;
+    background: #121c14;
+    color: var(--color-text);
+    box-shadow: 0 28px 70px rgb(0 0 0 / 55%);
+    transform: translate(-50%, -50%) scale(0.97);
+    opacity: 0;
+}
+
+.confirm-dialog.is-open,
+.view-dialog.is-open {
+    animation: aklat-modal-in 280ms var(--ease-standard) both;
+}
+
+.confirm-dialog.is-closing,
+.view-dialog.is-closing {
+    animation: aklat-modal-out 200ms cubic-bezier(0.4, 0, 1, 1) both;
+    pointer-events: none;
+}
+
+.view-dialog {
+    width: min(560px, calc(100vw - 40px));
+}
+
+.confirm-dialog::backdrop,
+.view-dialog::backdrop {
+    background: rgb(3 8 5 / 72%);
+    backdrop-filter: blur(2px);
+}
+
+.confirm-dialog.is-open::backdrop,
+.view-dialog.is-open::backdrop {
+    animation: aklat-backdrop-in 280ms var(--ease-standard) both;
+}
+
+.confirm-dialog.is-closing::backdrop,
+.view-dialog.is-closing::backdrop {
+    animation: aklat-backdrop-out 200ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+.confirm-dialog__panel {
+    display: grid;
+    gap: 0.6rem;
+    padding: 1.15rem;
+}
+
+.confirm-dialog__title {
+    color: var(--color-text);
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.confirm-dialog__message {
+    color: var(--color-text-muted);
+    font-size: 0.84rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.confirm-dialog__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-top: 0.4rem;
+}
+
+.view-dialog__panel {
+    display: grid;
+    gap: 1rem;
+    padding: 1.2rem;
+}
+
+.view-dialog__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.8rem;
+}
+
+.view-dialog__heading {
+    display: grid;
+    gap: 0.2rem;
+    min-width: 0;
+}
+
+.view-dialog__title {
+    color: var(--color-text);
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.view-dialog__author {
+    color: var(--color-text-muted);
+    font-size: 0.84rem;
+    overflow-wrap: anywhere;
+}
+
+.view-dialog__close {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--color-text-muted);
+    font-size: 1.15rem;
+    cursor: pointer;
+}
+
+.view-dialog__close:hover,
+.view-dialog__close:focus-visible {
+    border-color: var(--color-border-strong);
+    background: rgb(255 255 255 / 4%);
+    color: var(--color-text);
+}
+
+.view-dialog__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.8rem 1rem;
+    padding: 0.9rem;
+    border: 1px solid rgb(33 48 36 / 70%);
+    border-radius: 14px;
+    background: rgb(7 16 10 / 45%);
+}
+
+.view-dialog__grid div {
+    display: grid;
+    gap: 0.15rem;
+    min-width: 0;
+}
+
+.view-dialog__grid dt {
+    color: var(--color-text-dim);
+    font-size: 0.6rem;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+}
+
+.view-dialog__grid dd {
+    color: var(--color-text-muted);
+    font-size: 0.83rem;
+    overflow-wrap: anywhere;
+}
+
+.view-dialog__price {
+    color: var(--color-accent) !important;
+    font-size: 0.95rem !important;
+    font-weight: 800 !important;
+}
+
+.view-dialog__actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+@media (max-width: 480px) {
+    .view-dialog__grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .confirm-dialog__actions {
+        flex-direction: column-reverse;
+    }
+
+    .confirm-dialog__actions .button {
+        width: 100%;
+    }
+}

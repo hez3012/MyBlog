@@ -1,0 +1,127 @@
+.toast {
+    --toast-accent: var(--color-info);
+    --toast-soft: var(--color-info-soft);
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.5rem;
+    overflow: hidden;
+    padding: 0.8rem 0.85rem 0.9rem;
+    border: 1px solid rgb(33 48 36 / 90%);
+    border-left: 3px solid var(--toast-accent);
+    border-radius: 14px;
+    background: #121c14;
+    box-shadow: 0 18px 40px rgb(0 0 0 / 38%);
+    animation: aklat-toast-in var(--motion-base) var(--ease-standard) both;
+}
+
+.toast.is-leaving {
+    animation: aklat-toast-out 160ms var(--ease-standard) both;
+}
+
+.toast--success {
+    --toast-accent: var(--color-accent);
+    --toast-soft: var(--color-accent-soft);
+}
+
+.toast--warning {
+    --toast-accent: var(--color-warning);
+    --toast-soft: var(--color-warning-soft);
+}
+
+.toast--danger {
+    --toast-accent: var(--color-danger);
+    --toast-soft: var(--color-danger-soft);
+}
+
+.toast__body {
+    display: grid;
+    gap: 0.15rem;
+    min-width: 0;
+}
+
+.toast__badge {
+    color: var(--toast-accent);
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.toast__title {
+    color: var(--color-text);
+    font-size: 0.86rem;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+}
+
+.toast__message {
+    color: var(--color-text-muted);
+    font-size: 0.76rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+.toast__close {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    font-size: 1.05rem;
+    line-height: 1;
+    transition:
+        color var(--motion-fast) var(--ease-standard),
+        background-color var(--motion-fast) var(--ease-standard),
+        border-color var(--motion-fast) var(--ease-standard);
+}
+
+.toast__close:hover,
+.toast__close:focus-visible {
+    border-color: var(--color-border-strong);
+    background: rgb(255 255 255 / 4%);
+    color: var(--color-text);
+}
+
+.toast__progress {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    background: var(--toast-accent);
+    transform: scaleX(1);
+    transform-origin: left center;
+    opacity: 0.85;
+}
+
+@keyframes aklat-toast-in {
+    from {
+        opacity: 0;
+        transform: translateX(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes aklat-toast-out {
+    to {
+        opacity: 0;
+        transform: translateX(10px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .toast,
+    .toast.is-leaving {
+        animation: none;
+    }
+}

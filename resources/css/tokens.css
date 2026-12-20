@@ -1,0 +1,83 @@
+:root {
+    color-scheme: dark;
+
+    --color-page: #07100a;
+    --color-shell: #0a120c;
+    --color-card: #0f1811;
+    --color-raised: #142017;
+    --color-border: #213024;
+    --color-border-strong: #2e4433;
+    --color-accent: #3ef45c;
+    --color-accent-hover: #62ff77;
+    --color-accent-soft: rgb(62 244 92 / 12%);
+    --color-accent-line: rgb(62 244 92 / 30%);
+    --color-accent-ink: #031008;
+    --color-text: #f2f6f1;
+    --color-text-muted: #96a399;
+    --color-text-dim: #7f8b81;
+    --color-danger: #ff6b6b;
+    --color-danger-soft: rgb(255 107 107 / 12%);
+    --color-warning: #f5c85c;
+    --color-warning-soft: rgb(245 200 92 / 12%);
+    --color-info: #79d7e6;
+    --color-info-soft: rgb(121 215 230 / 12%);
+
+    --font-sans: 'Manrope Variable', Manrope, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+    --radius-shell: 28px;
+    --radius-card: 20px;
+    --radius-control: 12px;
+    --radius-pill: 999px;
+
+    --rail-width: 64px;
+    --rail-inset: 18px;
+    --content-offset: 64px;
+    --shell-gutter: 24px;
+    --shell-top: 18px;
+
+    --z-shell: 1;
+    --z-rail: 50;
+    --z-toast: 80;
+
+    --motion-fast: 160ms;
+    --motion-base: 200ms;
+    --motion-slow: 240ms;
+    --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+    --shadow-shell: 0 26px 70px rgb(0 0 0 / 38%);
+    --shadow-card: 0 14px 36px rgb(0 0 0 / 20%);
+    --shadow-accent: 0 0 0 1px rgb(62 244 92 / 20%), 0 10px 28px rgb(62 244 92 / 15%);
+    --focus-ring: 0 0 0 3px rgb(7 16 10 / 90%), 0 0 0 5px rgb(62 244 92 / 70%);
+}
+
+@media (max-width: 900px) {
+    :root {
+        --rail-width: 58px;
+        --rail-inset: 12px;
+        --content-offset: 56px;
+        --shell-gutter: 14px;
+        --radius-shell: 24px;
+    }
+}
+
+@media (max-width: 640px) {
+    :root {
+        --rail-width: 54px;
+        --rail-inset: 10px;
+        --content-offset: 46px;
+        --shell-gutter: 10px;
+        --shell-top: 10px;
+        --radius-shell: 20px;
+        --radius-card: 16px;
+    }
+}
+
+@media (max-width: 400px) {
+    :root {
+        --rail-width: 50px;
+        --rail-inset: 8px;
+        --content-offset: 42px;
+        --shell-gutter: 8px;
+        --shell-top: 8px;
+    }
+}

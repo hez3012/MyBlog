@@ -1,0 +1,210 @@
+.status-panel {
+    --status-accent: var(--color-danger);
+    --status-soft: var(--color-danger-soft);
+
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(1rem, 3vw, 1.8rem);
+    padding: clamp(1.1rem, 3vw, 1.7rem);
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--status-accent) 32%, var(--color-border));
+    border-radius: 16px;
+    background:
+        radial-gradient(circle at 8% 20%, var(--status-soft), transparent 16rem),
+        linear-gradient(120deg, rgb(255 255 255 / 1.5%), transparent 50%),
+        var(--color-card);
+    box-shadow: 0 16px 36px rgb(0 0 0 / 18%);
+}
+
+.status-panel::after {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 2px;
+    background: linear-gradient(180deg, transparent, var(--status-accent), transparent);
+}
+
+.status-panel[data-tone='warning'] {
+    --status-accent: var(--color-warning);
+    --status-soft: var(--color-warning-soft);
+}
+
+.status-panel[data-tone='info'] {
+    --status-accent: var(--color-info);
+    --status-soft: var(--color-info-soft);
+}
+
+.status-panel[data-tone='neutral'] {
+    --status-accent: var(--color-text-muted);
+    --status-soft: rgb(150 163 153 / 10%);
+}
+
+.status-panel__hero {
+    display: grid;
+    justify-items: center;
+    gap: 0.35rem;
+    min-width: 112px;
+}
+
+.status-panel__number {
+    color: var(--status-accent);
+    font-size: clamp(3rem, 7vw, 5.1rem);
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+    letter-spacing: -0.075em;
+    line-height: 0.82;
+    text-shadow: 0 0 34px var(--status-soft);
+    white-space: nowrap;
+}
+
+.status-panel__icon {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    margin-top: 0.35rem;
+    border: 1px solid color-mix(in srgb, var(--status-accent) 28%, transparent);
+    border-radius: 11px;
+    background: var(--status-soft);
+    color: var(--status-accent);
+}
+
+.status-panel__icon .lucide {
+    width: 17px;
+    height: 17px;
+}
+
+.status-panel__body {
+    min-width: 0;
+}
+
+.status-panel__badge {
+    display: inline-flex;
+    align-items: center;
+    min-height: 25px;
+    padding: 0.22rem 0.55rem;
+    border: 1px solid color-mix(in srgb, var(--status-accent) 28%, transparent);
+    border-radius: var(--radius-pill);
+    background: var(--status-soft);
+    color: var(--status-accent);
+    font-size: 0.63rem;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+}
+
+.status-panel__title {
+    margin-top: 0.5rem;
+    color: var(--color-text);
+    font-size: clamp(1.2rem, 2.4vw, 1.55rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.15;
+}
+
+.status-panel__message {
+    max-width: 38rem;
+    margin-top: 0.42rem;
+    color: var(--color-text-muted);
+    font-size: 0.84rem;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+
+.status-panel__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.8rem;
+}
+
+@media (max-width: 640px) {
+    .status-panel {
+        grid-template-columns: minmax(0, 1fr);
+        align-items: start;
+        gap: 0.8rem;
+    }
+
+    .status-panel__hero {
+        display: flex;
+        align-items: center;
+        justify-items: start;
+        min-width: 0;
+    }
+
+    .status-panel__number {
+        font-size: clamp(2.75rem, 16vw, 4rem);
+    }
+
+    .status-panel__icon {
+        margin-top: 0;
+    }
+}
+
+.status-body {
+    display: grid;
+    min-height: 100vh;
+    min-height: 100dvh;
+    place-items: center;
+    padding: clamp(1rem, 4vw, 2.5rem);
+    background:
+        radial-gradient(circle at 18% 0%, rgb(62 244 92 / 7%), transparent 30rem),
+        var(--color-page);
+}
+
+.status-screen {
+    display: grid;
+    justify-items: center;
+    gap: 1.1rem;
+    width: min(760px, 100%);
+}
+
+.status-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: var(--color-text);
+    font-size: 0.95rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+}
+
+.status-brand__mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    box-shadow: 0 0 22px rgb(62 244 92 / 22%);
+    object-fit: cover;
+}
+
+.status-screen .status-panel {
+    width: 100%;
+    padding: clamp(1.4rem, 4vw, 2.4rem);
+    border-radius: var(--radius-card);
+}
+
+.status-screen .status-panel__hero {
+    min-width: clamp(120px, 22vw, 220px);
+}
+
+.status-screen .status-panel__number {
+    font-size: clamp(5rem, 18vw, 10rem);
+    line-height: 0.78;
+}
+
+.status-screen .status-panel__title {
+    font-size: clamp(1.45rem, 3.4vw, 2.1rem);
+}
+
+.status-screen .status-panel__message {
+    font-size: clamp(0.9rem, 1.6vw, 1rem);
+}
+
+@media (max-width: 640px) {
+    .status-screen .status-panel__number {
+        font-size: clamp(4rem, 24vw, 6rem);
+    }
+}

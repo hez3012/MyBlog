@@ -1,0 +1,202 @@
+.users-table-wrap {
+    min-width: 0;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+}
+
+.users-table {
+    width: 100%;
+    min-width: 680px;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.users-table th {
+    padding: 0.62rem 0.9rem;
+    border-bottom: 1px solid var(--color-border);
+    background: rgb(7 16 10 / 34%);
+    color: var(--color-text-dim);
+    font-size: 0.61rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-align: left;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.users-table th:nth-child(1) {
+    width: 24%;
+}
+
+.users-table th:nth-child(2) {
+    width: 30%;
+}
+
+.users-table th:nth-child(3) {
+    width: 14%;
+}
+
+.users-table th:nth-child(4) {
+    width: 12%;
+}
+
+.users-table th.col-actions {
+    width: 20%;
+    text-align: right;
+}
+
+.users-table td {
+    padding: 0.8rem 0.9rem;
+    border-bottom: 1px solid rgb(33 48 36 / 62%);
+    color: var(--color-text-muted);
+    font-size: 0.8rem;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+}
+
+.users-table tbody tr {
+    transition: background-color var(--motion-fast) var(--ease-standard);
+}
+
+.users-table tbody tr:hover {
+    background: rgb(62 244 92 / 3.5%);
+}
+
+.users-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.users-table .cell-name {
+    color: var(--color-text);
+    font-weight: 700;
+}
+
+.users-table .cell-email {
+    color: var(--color-text-muted);
+}
+
+.users-table .cell-blogs {
+    color: var(--color-text);
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.users-table .cell-actions {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.row-actions {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.55rem;
+}
+
+.text-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    min-height: 30px;
+    padding: 0.2rem 0.35rem;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--color-accent);
+    font-size: 0.76rem;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+        background-color var(--motion-fast) var(--ease-standard),
+        color var(--motion-fast) var(--ease-standard);
+}
+
+.text-action:hover,
+.text-action:focus-visible {
+    background: rgb(62 244 92 / 10%);
+    color: var(--color-accent-hover);
+}
+
+.text-action--danger {
+    color: var(--color-danger);
+}
+
+.text-action--danger:hover,
+.text-action--danger:focus-visible {
+    background: rgb(255 107 107 / 12%);
+    color: var(--color-danger);
+}
+
+.text-action:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.users-cards {
+    display: none;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.65rem;
+    padding: 0.75rem;
+}
+
+.user-card {
+    display: grid;
+    gap: 0.55rem;
+    min-width: 0;
+    padding: 0.9rem;
+    border: 1px solid var(--color-border);
+    border-radius: 14px;
+    background:
+        linear-gradient(140deg, rgb(62 244 92 / 3%), transparent 55%),
+        var(--color-raised);
+}
+
+.user-card__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.user-card__name {
+    color: var(--color-text);
+    font-size: 0.92rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+}
+
+.user-card__email {
+    color: var(--color-text-muted);
+    font-size: 0.78rem;
+    overflow-wrap: anywhere;
+}
+
+.user-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-top: 0.55rem;
+    border-top: 1px solid rgb(33 48 36 / 65%);
+}
+
+.user-card__blogs {
+    color: var(--color-text-muted);
+    font-size: 0.76rem;
+    font-weight: 700;
+}
+
+@media (max-width: 760px) {
+    .users-table-wrap {
+        display: none;
+    }
+
+    .users-cards {
+        display: grid;
+    }
+}
