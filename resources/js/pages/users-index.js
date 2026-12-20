@@ -2,6 +2,7 @@ import { ApiError, deleteJson, getJson } from '../core/api.js';
 import { openConfirm } from '../core/dialog.js';
 import { hideStatus, showStatusForError } from '../core/feedback.js';
 import { pluralize } from '../core/format.js';
+import { refreshIcons } from '../core/icons.js';
 import { renderPagination } from '../core/pagination-view.js';
 import { pageUrl } from '../core/pagination.js';
 import { statusView } from '../core/status-map.js';
@@ -98,10 +99,11 @@ export function initUsersIndex() {
 
     const applyStatus = (badge, status) => {
         const name = status && status.name ? status.name : 'No status';
-        const active = name.toLowerCase() === 'active';
+        const key = name.toLowerCase();
         badge.textContent = name;
-        badge.classList.toggle('badge--active', active);
-        badge.classList.toggle('badge--muted', !active);
+        badge.classList.toggle('badge--active', key === 'active');
+        badge.classList.toggle('badge--inactive', key === 'inactive');
+        badge.classList.toggle('badge--muted', key !== 'active' && key !== 'inactive');
     };
 
     const populate = (node, user) => {
@@ -176,6 +178,7 @@ export function initUsersIndex() {
 
         refs.tbody.replaceChildren(rowFragment);
         refs.cards.replaceChildren(cardFragment);
+        refreshIcons();
         setView('list');
         refs.count.textContent = pluralize(result.totalItems, 'user');
         renderPagination({

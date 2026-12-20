@@ -129,8 +129,12 @@
                 <td class="cell-blogs" data-field="blogs"></td>
                 <td class="cell-actions">
                     <div class="row-actions">
-                        <a class="text-action" data-edit-link>Edit</a>
-                        <button type="button" class="text-action text-action--danger" data-delete-link>Delete</button>
+                        <a class="icon-action" data-edit-link data-tooltip="Edit" aria-label="Edit user">
+                            <i data-lucide="pen-line" aria-hidden="true"></i>
+                        </a>
+                        <button type="button" class="icon-action icon-action--danger" data-delete-link data-tooltip="Delete" aria-label="Delete user">
+                            <i data-lucide="trash-2" aria-hidden="true"></i>
+                        </button>
                     </div>
                 </td>
             </tr>
@@ -146,8 +150,12 @@
                 <div class="user-card__meta">
                     <span class="user-card__blogs" data-field="blogs"></span>
                     <div class="row-actions">
-                        <a class="text-action" data-edit-link>Edit</a>
-                        <button type="button" class="text-action text-action--danger" data-delete-link>Delete</button>
+                        <a class="icon-action" data-edit-link data-tooltip="Edit" aria-label="Edit user">
+                            <i data-lucide="pen-line" aria-hidden="true"></i>
+                        </a>
+                        <button type="button" class="icon-action icon-action--danger" data-delete-link data-tooltip="Delete" aria-label="Delete user">
+                            <i data-lucide="trash-2" aria-hidden="true"></i>
+                        </button>
                     </div>
                 </div>
             </article>
