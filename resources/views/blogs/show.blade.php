@@ -137,6 +137,7 @@
 
                     <div class="form-actions">
                         <x-ui.button type="submit" icon="message-square-plus" data-submit>Post comment</x-ui.button>
+                        <x-ui.button variant="secondary" icon="arrow-left" :href="url('/blogs')">Go back</x-ui.button>
                     </div>
                 </form>
             </div>
