@@ -85,7 +85,9 @@
                     title="No blogs yet"
                     description="Published posts will appear here. Write the first one to get started."
                 >
-                    <x-ui.button icon="square-pen" data-empty-action :href="url('/blogs/new')">New blog</x-ui.button>
+                    <x-ui.button icon="square-pen" data-empty-default :href="url('/blogs/new')">New blog</x-ui.button>
+                    <x-ui.button variant="secondary" icon="rotate-ccw" data-empty-filtered :href="url('/blogs')" hidden>Reset filters</x-ui.button>
+                    <x-ui.button variant="secondary" icon="arrow-left" data-empty-page :href="url('/blogs')" hidden>Go to first page</x-ui.button>
                 </x-ui.empty-state>
             </div>
 

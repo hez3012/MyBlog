@@ -20,7 +20,9 @@ export function initBlogsIndex() {
         empty: root.querySelector('[data-empty]'),
         emptyTitle: root.querySelector('[data-empty] .empty-state__title'),
         emptyDescription: root.querySelector('[data-empty] .empty-state__description'),
-        emptyAction: root.querySelector('[data-empty-action]'),
+        emptyDefault: root.querySelector('[data-empty-default]'),
+        emptyFiltered: root.querySelector('[data-empty-filtered]'),
+        emptyPage: root.querySelector('[data-empty-page]'),
         status: root.querySelector('[data-status]'),
         list: root.querySelector('[data-list]'),
         cards: root.querySelector('[data-cards]'),
@@ -66,35 +68,34 @@ export function initBlogsIndex() {
 
     const setEmpty = (result) => {
         const filtered = current.q !== '' || current.author_id !== '' || current.category_id !== '' || current.tag_id !== '';
-        let title = 'No blogs yet';
-        let description = 'Published posts will appear here. Write the first one to get started.';
-        let action = 'New blog';
-        let href = '/blogs/new';
-
-        if (filtered) {
-            title = 'No blogs found';
-            description = 'No blogs match your search or filters.';
-            action = 'Reset filters';
-            href = '/blogs';
-        }
-
-        if (current.page > 1 && result.totalPages > 0) {
-            description = 'There are no blogs on this page.';
-            action = 'Go to first page';
-            href = pageUrl('/blogs', current, 1);
-        }
+        const onLaterPage = current.page > 1 && result.totalPages > 0;
+        const showPage = onLaterPage;
+        const showFiltered = filtered && !onLaterPage;
+        const showDefault = !filtered && !onLaterPage;
 
         if (refs.emptyTitle) {
-            refs.emptyTitle.textContent = title;
+            refs.emptyTitle.textContent = showFiltered ? 'No blogs found' : 'No blogs yet';
         }
 
         if (refs.emptyDescription) {
-            refs.emptyDescription.textContent = description;
+            refs.emptyDescription.textContent = showPage
+                ? 'There are no blogs on this page.'
+                : showFiltered
+                    ? 'No blogs match your search or filters.'
+                    : 'Published posts will appear here. Write the first one to get started.';
         }
 
-        if (refs.emptyAction) {
-            refs.emptyAction.querySelector('span').textContent = action;
-            refs.emptyAction.setAttribute('href', href);
+        if (refs.emptyDefault) {
+            refs.emptyDefault.hidden = !showDefault;
+        }
+
+        if (refs.emptyFiltered) {
+            refs.emptyFiltered.hidden = !showFiltered;
+        }
+
+        if (refs.emptyPage) {
+            refs.emptyPage.hidden = !showPage;
+            refs.emptyPage.setAttribute('href', pageUrl('/blogs', current, 1));
         }
     };
 

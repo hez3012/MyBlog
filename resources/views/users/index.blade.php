@@ -75,9 +75,11 @@
                 <x-ui.empty-state
                     icon="users"
                     title="No users found"
-                    description="No users match your search or filters."
+                    description="Add your first user to get started."
                 >
-                    <x-ui.button variant="secondary" icon="rotate-ccw" data-empty-action :href="url('/users')">Reset filters</x-ui.button>
+                    <x-ui.button icon="user-plus" data-empty-default :href="url('/users/new')">Add user</x-ui.button>
+                    <x-ui.button variant="secondary" icon="rotate-ccw" data-empty-filtered :href="url('/users')" hidden>Reset filters</x-ui.button>
+                    <x-ui.button variant="secondary" icon="arrow-left" data-empty-page :href="url('/users')" hidden>Go to first page</x-ui.button>
                 </x-ui.empty-state>
             </div>
 

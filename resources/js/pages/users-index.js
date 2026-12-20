@@ -20,7 +20,9 @@ export function initUsersIndex() {
         empty: root.querySelector('[data-empty]'),
         emptyTitle: root.querySelector('[data-empty] .empty-state__title'),
         emptyDescription: root.querySelector('[data-empty] .empty-state__description'),
-        emptyAction: root.querySelector('[data-empty-action]'),
+        emptyDefault: root.querySelector('[data-empty-default]'),
+        emptyFiltered: root.querySelector('[data-empty-filtered]'),
+        emptyPage: root.querySelector('[data-empty-page]'),
         status: root.querySelector('[data-status]'),
         list: root.querySelector('[data-list]'),
         tbody: root.querySelector('[data-tbody]'),
@@ -63,34 +65,34 @@ export function initUsersIndex() {
 
     const setEmpty = (result) => {
         const filtered = current.q !== '' || current.status_id !== '';
-        let title = 'No users found';
-        let description = 'Add your first user to get started.';
-        let action = 'Add user';
-        let href = '/users/new';
-
-        if (filtered) {
-            description = 'No users match your search or filters.';
-            action = 'Reset filters';
-            href = '/users';
-        }
-
-        if (current.page > 1 && result.totalPages > 0) {
-            description = 'There are no users on this page.';
-            action = 'Go to first page';
-            href = pageUrl('/users', current, 1);
-        }
+        const onLaterPage = current.page > 1 && result.totalPages > 0;
+        const showPage = onLaterPage;
+        const showFiltered = filtered && !onLaterPage;
+        const showDefault = !filtered && !onLaterPage;
 
         if (refs.emptyTitle) {
-            refs.emptyTitle.textContent = title;
+            refs.emptyTitle.textContent = 'No users found';
         }
 
         if (refs.emptyDescription) {
-            refs.emptyDescription.textContent = description;
+            refs.emptyDescription.textContent = showPage
+                ? 'There are no users on this page.'
+                : showFiltered
+                    ? 'No users match your search or filters.'
+                    : 'Add your first user to get started.';
         }
 
-        if (refs.emptyAction) {
-            refs.emptyAction.querySelector('span').textContent = action;
-            refs.emptyAction.setAttribute('href', href);
+        if (refs.emptyDefault) {
+            refs.emptyDefault.hidden = !showDefault;
+        }
+
+        if (refs.emptyFiltered) {
+            refs.emptyFiltered.hidden = !showFiltered;
+        }
+
+        if (refs.emptyPage) {
+            refs.emptyPage.hidden = !showPage;
+            refs.emptyPage.setAttribute('href', pageUrl('/users', current, 1));
         }
     };
 

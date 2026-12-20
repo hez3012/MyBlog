@@ -1,6 +1,6 @@
 {
   "resources/css/app.css": {
-    "file": "assets/app-Cz-_-nIT.css",
+    "file": "assets/app-B9RTpmq9.css",
     "src": "resources/css/app.css",
     "isEntry": true,
     "name": "app",
@@ -9,7 +9,7 @@
     ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-C4bIvsFs.js",
+    "file": "assets/app-TxTa3buL.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
@@ -18,7 +18,7 @@
     ]
   },
   "resources/js/pages/blog-form.js": {
-    "file": "assets/blog-form-D4Bkrh4X.js",
+    "file": "assets/blog-form--OxEelm4.js",
     "name": "blog-form",
     "src": "resources/js/pages/blog-form.js",
     "isDynamicEntry": true,
